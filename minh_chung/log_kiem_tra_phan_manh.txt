@@ -1,6 +1,6 @@
 ===== 1. sh.status() =====
 shardingVersion
-{ _id: 1, clusterId: ObjectId('6aec60b6c608ec4ce59654e1') }
+{ _id: 1, clusterId: ObjectId('6af61c59c4ed3ba1dc5b4a76') }
 ---
 shards
 [
@@ -8,14 +8,14 @@ shards
     _id: 'rsA',
     host: 'rsA/siteA:27017',
     state: 1,
-    topologyTime: Timestamp({ t: 1793876155, i: 2 }),
+    topologyTime: Timestamp({ t: 1794514014, i: 2 }),
     tags: [ 'K1' ]
   },
   {
     _id: 'rsB',
     host: 'rsB/siteB:27017',
     state: 1,
-    topologyTime: Timestamp({ t: 1793876155, i: 6 }),
+    topologyTime: Timestamp({ t: 1794514014, i: 6 }),
     tags: [ 'K2' ]
   }
 ]
@@ -37,39 +37,20 @@ balancer
 shardedDataDistribution
 [
   {
-    ns: 'eduhub.nguoidung',
+    ns: 'eduhub.resources',
     shards: [
+      {
+        shardName: 'rsB',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 3,
+        ownedSizeBytes: 14108781,
+        orphanedSizeBytes: 0
+      },
       {
         shardName: 'rsA',
         numOrphanedDocs: 0,
         numOwnedDocuments: 3,
-        ownedSizeBytes: 339,
-        orphanedSizeBytes: 0
-      },
-      {
-        shardName: 'rsB',
-        numOrphanedDocs: 0,
-        numOwnedDocuments: 4,
-        ownedSizeBytes: 452,
-        orphanedSizeBytes: 0
-      }
-    ]
-  },
-  {
-    ns: 'eduhub.resources',
-    shards: [
-      {
-        shardName: 'rsA',
-        numOrphanedDocs: 0,
-        numOwnedDocuments: 0,
-        ownedSizeBytes: 0,
-        orphanedSizeBytes: 0
-      },
-      {
-        shardName: 'rsB',
-        numOrphanedDocs: 0,
-        numOwnedDocuments: 0,
-        ownedSizeBytes: 0,
+        ownedSizeBytes: 1031520,
         orphanedSizeBytes: 0
       }
     ]
@@ -78,14 +59,52 @@ shardedDataDistribution
     ns: 'eduhub.resource_chunks',
     shards: [
       {
-        shardName: 'rsA',
+        shardName: 'rsB',
         numOrphanedDocs: 0,
         numOwnedDocuments: 0,
         ownedSizeBytes: 0,
         orphanedSizeBytes: 0
       },
       {
+        shardName: 'rsA',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 158,
+        ownedSizeBytes: 41106228,
+        orphanedSizeBytes: 0
+      }
+    ]
+  },
+  {
+    ns: 'eduhub.nguoidung',
+    shards: [
+      {
         shardName: 'rsB',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 4,
+        ownedSizeBytes: 452,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'rsA',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 3,
+        ownedSizeBytes: 339,
+        orphanedSizeBytes: 0
+      }
+    ]
+  },
+  {
+    ns: 'eduhub.access_logs',
+    shards: [
+      {
+        shardName: 'rsB',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 0,
+        ownedSizeBytes: 0,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'rsA',
         numOrphanedDocs: 0,
         numOwnedDocuments: 0,
         ownedSizeBytes: 0,
@@ -99,27 +118,8 @@ shardedDataDistribution
       {
         shardName: 'rsA',
         numOrphanedDocs: 0,
-        numOwnedDocuments: 105,
-        ownedSizeBytes: 10395,
-        orphanedSizeBytes: 0
-      }
-    ]
-  },
-  {
-    ns: 'eduhub.access_logs',
-    shards: [
-      {
-        shardName: 'rsA',
-        numOrphanedDocs: 0,
-        numOwnedDocuments: 0,
-        ownedSizeBytes: 0,
-        orphanedSizeBytes: 0
-      },
-      {
-        shardName: 'rsB',
-        numOrphanedDocs: 0,
-        numOwnedDocuments: 0,
-        ownedSizeBytes: 0,
+        numOwnedDocuments: 34,
+        ownedSizeBytes: 3366,
         orphanedSizeBytes: 0
       }
     ]
@@ -150,8 +150,8 @@ databases
       primary: 'rsA',
       partitioned: false,
       version: {
-        uuid: UUID('e7dfe9b1-ed84-409f-874f-c6f411ca990e'),
-        timestamp: Timestamp({ t: 1793876156, i: 9 }),
+        uuid: UUID('28e635df-b362-4f05-9c91-64753db75f73'),
+        timestamp: Timestamp({ t: 1794514014, i: 20 }),
         lastMod: 1
       }
     },
@@ -163,7 +163,7 @@ databases
         allowMigrations: true,
         chunkMetadata: [ { shard: 'rsA', nChunks: 3 }, { shard: 'rsB', nChunks: 1 } ],
         chunks: [
-          { min: { khoaId: MinKey() }, max: { khoaId: 'K1' }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 2, i: 1 }) },
+          { min: { khoaId: MinKey() }, max: { khoaId: 'K1' }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 2, i: 7 }) },
           { min: { khoaId: 'K1' }, max: { khoaId: 'K2' }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 1, i: 2 }) },
           { min: { khoaId: 'K2' }, max: { khoaId: 'K3' }, 'on shard': 'rsB', 'last modified': Timestamp({ t: 2, i: 0 }) },
           { min: { khoaId: 'K3' }, max: { khoaId: MaxKey() }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 1, i: 4 }) }
@@ -180,7 +180,7 @@ databases
         allowMigrations: true,
         chunkMetadata: [ { shard: 'rsA', nChunks: 3 }, { shard: 'rsB', nChunks: 1 } ],
         chunks: [
-          { min: { khoaId: MinKey() }, max: { khoaId: 'K1' }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 2, i: 1 }) },
+          { min: { khoaId: MinKey() }, max: { khoaId: 'K1' }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 2, i: 7 }) },
           { min: { khoaId: 'K1' }, max: { khoaId: 'K2' }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 1, i: 2 }) },
           { min: { khoaId: 'K2' }, max: { khoaId: 'K3' }, 'on shard': 'rsB', 'last modified': Timestamp({ t: 2, i: 0 }) },
           { min: { khoaId: 'K3' }, max: { khoaId: MaxKey() }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 1, i: 4 }) }
@@ -197,7 +197,7 @@ databases
         allowMigrations: true,
         chunkMetadata: [ { shard: 'rsA', nChunks: 3 }, { shard: 'rsB', nChunks: 1 } ],
         chunks: [
-          { min: { khoaId: MinKey(), resourceId: MinKey(), n: MinKey() }, max: { khoaId: 'K1', resourceId: MinKey(), n: MinKey() }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 2, i: 1 }) },
+          { min: { khoaId: MinKey(), resourceId: MinKey(), n: MinKey() }, max: { khoaId: 'K1', resourceId: MinKey(), n: MinKey() }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 2, i: 7 }) },
           { min: { khoaId: 'K1', resourceId: MinKey(), n: MinKey() }, max: { khoaId: 'K2', resourceId: MinKey(), n: MinKey() }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 1, i: 2 }) },
           { min: { khoaId: 'K2', resourceId: MinKey(), n: MinKey() }, max: { khoaId: 'K3', resourceId: MinKey(), n: MinKey() }, 'on shard': 'rsB', 'last modified': Timestamp({ t: 2, i: 0 }) },
           { min: { khoaId: 'K3', resourceId: MinKey(), n: MinKey() }, max: { khoaId: MaxKey(), resourceId: MaxKey(), n: MaxKey() }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 1, i: 4 }) }
@@ -222,7 +222,7 @@ databases
         allowMigrations: true,
         chunkMetadata: [ { shard: 'rsA', nChunks: 3 }, { shard: 'rsB', nChunks: 1 } ],
         chunks: [
-          { min: { khoaId: MinKey(), courseId: MinKey() }, max: { khoaId: 'K1', courseId: MinKey() }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 2, i: 1 }) },
+          { min: { khoaId: MinKey(), courseId: MinKey() }, max: { khoaId: 'K1', courseId: MinKey() }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 2, i: 7 }) },
           { min: { khoaId: 'K1', courseId: MinKey() }, max: { khoaId: 'K2', courseId: MinKey() }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 1, i: 2 }) },
           { min: { khoaId: 'K2', courseId: MinKey() }, max: { khoaId: 'K3', courseId: MinKey() }, 'on shard': 'rsB', 'last modified': Timestamp({ t: 2, i: 0 }) },
           { min: { khoaId: 'K3', courseId: MinKey() }, max: { khoaId: MaxKey(), courseId: MaxKey() }, 'on shard': 'rsA', 'last modified': Timestamp({ t: 1, i: 4 }) }
@@ -244,6 +244,107 @@ databases
   }
 ]
 ===== 2. getShardDistribution: resources =====
+Shard rsA at rsA/siteA:27017
+{
+  data: '1007KiB',
+  docs: 3,
+  chunks: 3,
+  'estimated data per chunk': '335KiB',
+  'estimated docs per chunk': 1
+}
+---
+Shard rsB at rsB/siteB:27017
+{
+  data: '13.45MiB',
+  docs: 3,
+  chunks: 1,
+  'estimated data per chunk': '13.45MiB',
+  'estimated docs per chunk': 3
+}
+---
+Totals
+{
+  data: '14.43MiB',
+  docs: 6,
+  chunks: 4,
+  'Shard rsA': [
+    '6.81 % data',
+    '50 % docs in cluster',
+    '335KiB avg obj size on shard'
+  ],
+  'Shard rsB': [
+    '93.18 % data',
+    '50 % docs in cluster',
+    '4.48MiB avg obj size on shard'
+  ]
+}
+===== 2. getShardDistribution: resource_chunks =====
+Shard rsA at rsA/siteA:27017
+{
+  data: '39.2MiB',
+  docs: 158,
+  chunks: 3,
+  'estimated data per chunk': '13.06MiB',
+  'estimated docs per chunk': 52
+}
+---
+Shard rsB at rsB/siteB:27017
+{
+  data: '0B',
+  docs: 0,
+  chunks: 1,
+  'estimated data per chunk': '0B',
+  'estimated docs per chunk': 0
+}
+---
+Totals
+{
+  data: '39.2MiB',
+  docs: 158,
+  chunks: 4,
+  'Shard rsA': [
+    '100 % data',
+    '100 % docs in cluster',
+    '254KiB avg obj size on shard'
+  ],
+  'Shard rsB': [ '0 % data', '0 % docs in cluster', '0B avg obj size on shard' ]
+}
+===== 2. getShardDistribution: nguoidung =====
+Shard rsB at rsB/siteB:27017
+{
+  data: '453B',
+  docs: 4,
+  chunks: 1,
+  'estimated data per chunk': '453B',
+  'estimated docs per chunk': 4
+}
+---
+Shard rsA at rsA/siteA:27017
+{
+  data: '341B',
+  docs: 3,
+  chunks: 3,
+  'estimated data per chunk': '113B',
+  'estimated docs per chunk': 1
+}
+---
+Totals
+{
+  data: '794B',
+  docs: 7,
+  chunks: 4,
+  'Shard rsB': [
+    '57.05 % data',
+    '57.14 % docs in cluster',
+    '113B avg obj size on shard'
+  ],
+  'Shard rsA': [
+    '42.94 % data',
+    '42.85 % docs in cluster',
+    '113B avg obj size on shard'
+  ]
+}
+===== 2. getShardDistribution: access_logs =====
 Shard rsA at rsA/siteA:27017
 {
   data: '0B',
@@ -270,99 +371,10 @@ Totals
   'Shard rsA': [ '0 % data', '0 % docs in cluster', '0B avg obj size on shard' ],
   'Shard rsB': [ '0 % data', '0 % docs in cluster', '0B avg obj size on shard' ]
 }
-===== 2. getShardDistribution: resource_chunks =====
-Shard rsB at rsB/siteB:27017
-{
-  data: '0B',
-  docs: 0,
-  chunks: 1,
-  'estimated data per chunk': '0B',
-  'estimated docs per chunk': 0
-}
----
-Shard rsA at rsA/siteA:27017
-{
-  data: '0B',
-  docs: 0,
-  chunks: 3,
-  'estimated data per chunk': '0B',
-  'estimated docs per chunk': 0
-}
----
-Totals
-{
-  data: '0B',
-  docs: 0,
-  chunks: 4,
-  'Shard rsB': [ '0 % data', '0 % docs in cluster', '0B avg obj size on shard' ],
-  'Shard rsA': [ '0 % data', '0 % docs in cluster', '0B avg obj size on shard' ]
-}
-===== 2. getShardDistribution: nguoidung =====
-Shard rsA at rsA/siteA:27017
-{
-  data: '341B',
-  docs: 3,
-  chunks: 3,
-  'estimated data per chunk': '113B',
-  'estimated docs per chunk': 1
-}
----
-Shard rsB at rsB/siteB:27017
-{
-  data: '453B',
-  docs: 4,
-  chunks: 1,
-  'estimated data per chunk': '453B',
-  'estimated docs per chunk': 4
-}
----
-Totals
-{
-  data: '794B',
-  docs: 7,
-  chunks: 4,
-  'Shard rsA': [
-    '42.94 % data',
-    '42.85 % docs in cluster',
-    '113B avg obj size on shard'
-  ],
-  'Shard rsB': [
-    '57.05 % data',
-    '57.14 % docs in cluster',
-    '113B avg obj size on shard'
-  ]
-}
-===== 2. getShardDistribution: access_logs =====
-Shard rsB at rsB/siteB:27017
-{
-  data: '0B',
-  docs: 0,
-  chunks: 1,
-  'estimated data per chunk': '0B',
-  'estimated docs per chunk': 0
-}
----
-Shard rsA at rsA/siteA:27017
-{
-  data: '0B',
-  docs: 0,
-  chunks: 3,
-  'estimated data per chunk': '0B',
-  'estimated docs per chunk': 0
-}
----
-Totals
-{
-  data: '0B',
-  docs: 0,
-  chunks: 4,
-  'Shard rsB': [ '0 % data', '0 % docs in cluster', '0B avg obj size on shard' ],
-  'Shard rsA': [ '0 % data', '0 % docs in cluster', '0B avg obj size on shard' ]
-}
 ===== 3. Dieu kien TAI TAO: count qua mongos = tong hai shard =====
-resources: mongos=0 | ShardA=0 | ShardB=0 | tong=0
+resources: mongos=6 | ShardA=3 | ShardB=3 | tong=6
 nguoidung: mongos=7 | ShardA=3 | ShardB=4 | tong=7
-resource_chunks: mongos=0 | ShardA=0 | ShardB=0 | tong=0
+resource_chunks: mongos=158 | ShardA=158 | ShardB=0 | tong=158
 access_logs: mongos=0 | ShardA=0 | ShardB=0 | tong=0
 ===== 4. Dieu kien DAY DU: khoaId ngoai {K1,K2} (ky vong 0) =====
 resources: 0
@@ -370,8 +382,8 @@ nguoidung: 0
 resource_chunks: 0
 access_logs: 0
 ===== 5. Dieu kien TACH BIET: _id trung giua hai shard (ky vong rong) =====
-resources: trung = [ ]
-resource_chunks: trung = [ ]
+resources: trung = []
+resource_chunks: trung = []
 nguoidung: trung = []
 ===== 6. K1 chi o ShardA, K2 chi o ShardB =====
 resources  ShardA co K2? 0  | ShardB co K1? 0  (ky vong 0 va 0)

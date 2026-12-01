@@ -1,4 +1,4 @@
-# Log nap hoc lieu 2026-11-06 00:56:49  URI=mongodb://localhost:27017 DB=eduhub
+# Log nap hoc lieu 2026-11-13 05:27:03  URI=mongodb://127.0.0.1:27018 DB=eduhub
 ket_qua | ma_hoc_lieu | khoa/mon | tep | kich_thuoc | kieu_luu | doi_soat_sha256 | ghi_chu
 OK | K1_HL_000001 | K1/Physics | K1/Physics/Classical_Mechanics_Gravity.mp4 | 41091720 | chunked | KHOP | 
 OK | K1_HL_000002 | K1/Physics | K1/Physics/Classical_Mechanics_Gravity_img.png | 619740 | embedded | KHOP | 

@@ -29,7 +29,7 @@ services:
     depends_on: [cfg, siteA, siteB]
     restart: on-failure          # mongos co the thoat neu config server chua initiate xong
     ports:
-      - "27017:27017"            # DIEM KET NOI DUY NHAT cho Python: mongodb://localhost:27017
+      - "27018:27017"            # DIEM KET NOI DUY NHAT cho Python: mongodb://localhost:27017
 
   init:                          # chay 1 lan: initiate replica set -> cau hinh shard/zone -> nap danh muc
     image: mongo:7.0
