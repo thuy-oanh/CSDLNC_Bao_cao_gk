@@ -1,0 +1,5 @@
+EDUHUB UI DEMO K1 PHYSICS 2026
+Day la tai lieu thu nghiem upload tu giao dien Streamlit.
+Ma kiem tra: UI-K1-PHYSICS-2026
+Noi dung: Co hoc co dien, dao dong va chuyen dong.
+DUNG DE KIEM TRA TIM KIEM TOAN VAN.

@@ -1,38 +1,36 @@
-# EduHub - Polyglot Persistence (MongoDB Sharded Cluster + PostgreSQL + MinIO)
+
+# EduHub - Polyglot Persistence
+# MongoDB Sharded Cluster + PostgreSQL + MinIO
+
 services:
   cfg:
     image: mongo:7.0
-    container_name: eduhub-cfg
     command: mongod --configsvr --replSet rsCfg --port 27017 --bind_ip_all
     volumes:
       - cfg_data:/data/configdb
 
   siteA:
     image: mongo:7.0
-    container_name: eduhub-siteA
     command: mongod --shardsvr --replSet rsA --port 27017 --bind_ip_all
     volumes:
       - siteA_data:/data/db
 
   siteB:
     image: mongo:7.0
-    container_name: eduhub-siteB
     command: mongod --shardsvr --replSet rsB --port 27017 --bind_ip_all
     volumes:
       - siteB_data:/data/db
 
   mongos:
     image: mongo:7.0
-    container_name: eduhub-mongos
     command: mongos --configdb rsCfg/cfg:27017 --port 27017 --bind_ip_all
     depends_on: [cfg, siteA, siteB]
     restart: on-failure
     ports:
-      - "27018:27017" # Ket noi Python: mongodb://localhost:27018
+      - "27019:27017"
 
   init:
     image: mongo:7.0
-    container_name: eduhub-init
     depends_on: [cfg, siteA, siteB, mongos]
     restart: "no"
     volumes:
@@ -42,7 +40,6 @@ services:
 
   postgres:
     image: postgres:16-alpine
-    container_name: eduhub-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${PG_DB:-eduhub}
@@ -56,15 +53,14 @@ services:
 
   minio:
     image: cgr.dev/chainguard/minio:latest
-    container_name: eduhub-minio
     restart: unless-stopped
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
       MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin123}
     ports:
-      - "9000:9000"   # API cho Python
-      - "9001:9001"   # Giao dien Web Console
+      - "9000:9000"
+      - "9001:9001"
     volumes:
       - minio_data:/data
 
