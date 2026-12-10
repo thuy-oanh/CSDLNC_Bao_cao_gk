@@ -4,7 +4,7 @@ from pptx import Presentation
 from pptx.util import Inches
 from extractor import extract_text
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "minh_chung" / "tm2" / "mau_trich_xuat"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -81,3 +81,4 @@ print("=" * 65)
 
 if not all_pass:
     raise SystemExit(1)
+
