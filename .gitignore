@@ -9,3 +9,4 @@ node_modules/pipeline/.venv/
 downloads/
 .env
 init/*.bak
+.venv
