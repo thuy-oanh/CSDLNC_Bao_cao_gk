@@ -7,6 +7,8 @@ node_modules/pipeline/.venv/
 *.pyc
 .pytest_cache/
 downloads/
-.env
 init/*.bak
-.venv
+.venv/
+venv/
+env/
+.env
