@@ -35,7 +35,7 @@ from pymongo.errors import OperationFailure
 
 load_dotenv()
 
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27018")     # mongos của cụm cũ
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27019")     # mongos của cụm cũ
 MONGO_DB = os.getenv("MONGO_DB", "eduhub")
 MONGO_COLLECTION = os.getenv("MONGO_COLLECTION", "learning_resources")
 
