@@ -2,7 +2,6 @@
 Thumbs.db
 *.tmp
 *.log
-node_modules/pipeline/.venv/
 **/__pycache__/
 *.pyc
 .pytest_cache/

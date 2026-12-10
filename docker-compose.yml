@@ -49,7 +49,7 @@ services:
       - "${PG_PORT:-5432}:5432"
     volumes:
       - pg_data:/var/lib/postgresql/data
-      - ./init_postgres.sql:/docker-entrypoint-initdb.d/init_postgres.sql:ro
+      - ./init/init_postgres.sql:/docker-entrypoint-initdb.d/init_postgres.sql:ro
 
   minio:
     image: cgr.dev/chainguard/minio:latest

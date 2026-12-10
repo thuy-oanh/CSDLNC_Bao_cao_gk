@@ -1,15 +1,11 @@
-"""app.py - Giao diện Streamlit của EduHub: Upload · Tìm kiếm · Tải file · Xóa.
-
-Chạy:  streamlit run app.py
-Giao diện chỉ gọi các hàm trong eduhub_core.py; toàn bộ nghiệp vụ nằm ở đó.
-"""
+"""Giao diện Streamlit của hệ thống quản lý học liệu EduHub."""
 import re
 
 import pandas as pd
 import streamlit as st
 
-import eduhub_core as core
-import mongo_service as mongo
+from src import eduhub_core as core
+from src import mongo_service as mongo
 
 st.set_page_config(page_title="EduHub – Kho học liệu", page_icon="📚", layout="wide")
 
@@ -117,7 +113,7 @@ def sidebar():
                                                for s, v in sorted(dist.items())]), hide_index=True)
         else:
             st.sidebar.caption("Không nối qua mongos nên không có thông tin shard.")
-    except Exception as e:                                  # noqa: BLE001
+    except Exception as e:
         st.sidebar.error(f"MongoDB: {e}")
 
 
@@ -201,7 +197,7 @@ def tab_search():
     if st.button("🔍 Tìm kiếm", type="primary"):
         try:
             st.session_state["search_res"] = (q, core.search(q, dept, course, rtype, mode=mode, limit=50))
-        except Exception as e:                              # noqa: BLE001
+        except Exception as e:
             st.session_state.pop("search_res", None)
             st.error(f"Lỗi tìm kiếm: {e}")
 
@@ -278,7 +274,7 @@ def tab_delete():
 st.title("📚 EduHub – Quản lý kho học liệu trực tuyến")
 try:
     sidebar()
-except Exception as e:                                      # noqa: BLE001  PostgreSQL/MinIO/Mongo chưa chạy
+except Exception as e:
     st.error(f"Không kết nối được hệ thống: {e}\n\nHãy chạy `docker compose up -d` rồi kiểm tra file .env.")
     st.stop()
 

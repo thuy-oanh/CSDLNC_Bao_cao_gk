@@ -1,6 +1,0 @@
-NAME            IMAGE       COMMAND                  SERVICE   CREATED             STATUS                      PORTS
-eduhub-cfg      mongo:7.0   "docker-entrypoint.s…"   cfg       2 hours ago         Up 2 hours                  27017/tcp
-eduhub-init     mongo:7.0   "bash /init/init.sh"     init      2 hours ago         Exited (0) 44 seconds ago   
-eduhub-mongos   mongo:7.0   "docker-entrypoint.s…"   mongos    About an hour ago   Up About an hour            0.0.0.0:27018->27017/tcp, [::]:27018->27017/tcp
-eduhub-siteA    mongo:7.0   "docker-entrypoint.s…"   siteA     2 hours ago         Up 2 hours                  27017/tcp
-eduhub-siteB    mongo:7.0   "docker-entrypoint.s…"   siteB     2 hours ago         Up 2 hours                  27017/tcp
